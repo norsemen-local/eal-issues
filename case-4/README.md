@@ -56,11 +56,11 @@ scripts warn and continue; the failed-auth / RPC traffic is what the firewall lo
 | Stage | Alert | Rule id | Confirm |
 |-------|-------|---------|---------|
 | 1 | Phishing site access + malware URL | *(URL Filtering)* | victim → phishing/malware URL |
-| 2 | Rare LDAP enumeration | `fcb12ef3` | unusual LDAP query combination to the DC |
-| 3 | Uncommon WPAD queries | `f1546fee` | repeated WPAD lookups from the victim |
-| 4 | Suspicious EFSRPC to domain controller | `82a37634` | EFSRPC/MSRPC to the DC |
-| 5 | Possible DCSync from a non domain controller | `b00baad9` | replication RPC to the DC from a non-DC |
-| 6 | Bronze-Bit exploit | `115c6f43` | forwardable Kerberos ticket for a Protected User |
+| 2 | [Rare LDAP enumeration](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-ldap-enumeration.md) | `fcb12ef3` | unusual LDAP query combination to the DC |
+| 3 | [Uncommon WPAD queries](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-wpad-queries.md) | `f1546fee` | repeated WPAD lookups from the victim |
+| 4 | [Suspicious EFSRPC to domain controller](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-encrypting-file-system-remote-call-efsrpc-to-domain-controller.md) | `82a37634` | EFSRPC/MSRPC to the DC |
+| 5 | [Possible DCSync from a non domain controller](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-dcsync-from-a-non-domain-controller.md) | `b00baad9` | replication RPC to the DC from a non-DC |
+| 6 | [Bronze-Bit exploit](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/bronze-bit-exploit.md) | `115c6f43` | forwardable Kerberos ticket for a Protected User |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

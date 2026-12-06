@@ -58,11 +58,11 @@ expected — the connection attempt is the firewall-observable signal.
 | Stage | Alert | Rule id | Confirm |
 |-------|-------|---------|---------|
 | 1 | Phishing site access + malware URL | *(URL Filtering)* | victim → phishing/malware URL |
-| 2 | FTP Anonymous/Default Credentials + Multiple Suspicious FTP Login Attempts | `68d806a3`, `91db0f65` | anon + many FTP logins to the attacker |
-| 3 | Multiple uncommon SSH Servers with the same Server host key | `f154d651` | SSH to several ports sharing a key |
-| 4 | Suspicious SSH Downgrade | `f154f3c5` | legacy SSH-1.5/1.99 client version |
-| 5 | Suspicious ICMP packet (+ `09f9a9a7`, `72694178`) | `f3389ebd` | oversized / multi-host / broadcast ICMP |
-| 6 | Rare file transfer over SMB protocol | `045e06dd` | large copy to a rarely-used SMB share |
+| 2 | [FTP Anonymous/Default Credentials](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/ftp-connection-using-an-anonymous-login-or-default-credentials.md) + [Multiple Suspicious FTP Login Attempts](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/multiple-suspicious-ftp-login-attempts.md) | `68d806a3`, `91db0f65` | anon + many FTP logins to the attacker |
+| 3 | [Multiple uncommon SSH Servers with the same Server host key](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/multiple-uncommon-ssh-servers-with-the-same-server-host-key.md) | `f154d651` | SSH to several ports sharing a key |
+| 4 | [Suspicious SSH Downgrade](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-ssh-downgrade.md) | `f154f3c5` | legacy SSH-1.5/1.99 client version |
+| 5 | [Suspicious ICMP packet](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-icmp-packet.md) (+ `09f9a9a7`, `72694178`) | `f3389ebd` | oversized / multi-host / broadcast ICMP |
+| 6 | [Rare file transfer over SMB protocol](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-file-transfer-over-smb-protocol.md) | `045e06dd` | large copy to a rarely-used SMB share |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

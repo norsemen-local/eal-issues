@@ -62,9 +62,9 @@ Or standalone: **`case-8\Start-Demo.cmd`**.
 ## 3. Expected in Cortex XSIAM / XDR
 | Stage | Alert | Rule id |
 |-------|-------|---------|
-| 1 | Increase in Job-Related Site Visits + multiple time-consuming websites | *(enable if off)* |
-| 2 | New FTP Server + A rare FTP user | `ce208ea2`, `df8fa99b` |
-| 3 | Massive upload to a rare storage or mail domain | *(enable if off)* |
+| 1 | [Increase in Job-Related Site Visits](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/increase-in-job-related-site-visits.md) + [multiple time-consuming websites](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-user-accessed-multiple-time-consuming-websites.md) | *(enable if off)* |
+| 2 | [New FTP Server](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/new-ftp-server.md) + [A rare FTP user](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-rare-ftp-user-has-been-detected-on-an-existing-ftp-server.md) | `ce208ea2`, `df8fa99b` |
+| 3 | [Massive upload to a rare storage or mail domain](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/massive-upload-to-a-rare-storage-or-mail-domain.md) | *(enable if off)* |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

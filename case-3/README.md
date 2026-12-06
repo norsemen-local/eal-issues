@@ -59,11 +59,11 @@ down) are expected and still generate the RPC/WinRM traffic.
 | Stage | Alert | Rule id | Confirm |
 |-------|-------|---------|---------|
 | 1 | Phishing site access + malware URL | *(URL Filtering)* | victim → phishing/malware URL |
-| 2 | Abnormal RPC traffic to multiple hosts | `77034682` | victim → many hosts on 135 |
-| 3 | Abnormal sensitive RPC traffic to multiple hosts | `1820b60e` | WMI/SCM RPC to many hosts |
-| 4 | Rare DCOM RPC activity | `9c37ef68` | DCOM activation to the target |
-| 5 | Rare WinRM HTTP Activity | `927b7285` | WinRM 5985 to the target |
-| 6 | Rare SVCCTL RPC + Rare Scheduled Task RPC | `a7825b28`, `fc8b21f4` | remote service + task on the target |
+| 2 | [Abnormal RPC traffic to multiple hosts](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-rpc-traffic-to-multiple-hosts.md) | `77034682` | victim → many hosts on 135 |
+| 3 | [Abnormal sensitive RPC traffic to multiple hosts](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-sensitive-rpc-traffic-to-multiple-hosts.md) | `1820b60e` | WMI/SCM RPC to many hosts |
+| 4 | [Rare DCOM RPC activity](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-dcom-rpc-activity.md) | `9c37ef68` | DCOM activation to the target |
+| 5 | [Rare WinRM HTTP Activity](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-windows-remote-management-winrm-http-activity.md) | `927b7285` | WinRM 5985 to the target |
+| 6 | [Rare SVCCTL RPC](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-remote-service-svcctl-rpc-activity.md) + [Rare Scheduled Task RPC](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-scheduled-task-rpc-activity.md) | `a7825b28`, `fc8b21f4` | remote service + task on the target |
 
 Cortex should stitch these into one lateral-movement incident. See
 [`docs/verification-checklist.md`](docs/verification-checklist.md).

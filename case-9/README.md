@@ -66,10 +66,10 @@ SYSTEM** (`PsExec -s`).
 ## 3. Expected in Cortex XSIAM / XDR
 | Stage | Alert | Technique |
 |-------|-------|-----------|
-| 2 | Failed Login For a Long Username + Rare NTLM Usage by User | T1190 · T1550 |
-| 3 | Suspicious NTLM authentication with machine account | T1187 |
-| 4 | Weakly-Encrypted Kerberos TGT Response | T1556.001 |
-| 5 | Unusual ADFS Remote Synchronization from non-ADFS server | T1606.002 |
+| 2 | [Failed Login For a Long Username](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/failed-login-for-a-long-username-with-special-characters.md) + [Rare NTLM Usage by User](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-ntlm-usage-by-user.md) | T1190 · T1550 |
+| 3 | [Suspicious NTLM authentication with machine account](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-ntlm-authentication-with-machine-account.md) | T1187 |
+| 4 | [Weakly-Encrypted Kerberos TGT Response](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/weakly-encrypted-kerberos-tgt-response.md) | T1556.001 |
+| 5 | [Unusual ADFS Remote Synchronization from non-ADFS server](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/unusual-adfs-remote-synchronization-network-connections-from-non-adfs-server.md) | T1606.002 |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 
