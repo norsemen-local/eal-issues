@@ -65,10 +65,10 @@ port, remote host) → **[2] → [3] → [4]**. Stage 5 needs admin on the remot
 ## 3. Expected in Cortex XSIAM / XDR
 | Stage | Alert | Rule id |
 |-------|-------|---------|
-| 2 | Uncommon SSH session was established | `18f84dd7` |
-| 3 | Unusual SSH Activity | `f1545c54` |
-| 4 | Rare access to known advertising domains | *(enable if off)* |
-| 5 | Rare Scheduled Task RPC activity from a rarely seen host | *(enable if off)* |
+| 2 | [Uncommon SSH session was established](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/uncommon-ssh-session-was-established.md) | `18f84dd7` |
+| 3 | [Unusual SSH Activity](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/unusual-ssh-activity.md) | `f1545c54` |
+| 4 | [Rare access to known advertising domains](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-access-to-known-advertising-domains.md) | *(enable if off)* |
+| 5 | [Rare Scheduled Task RPC activity from a rarely seen host](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-scheduled-task-rpc-activity-from-a-rarely-seen-host.md) | *(enable if off)* |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

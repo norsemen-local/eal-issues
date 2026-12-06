@@ -7,7 +7,7 @@ Alto NGFW logs it as **EAL logs**; Cortex XSIAM/XDR raises the analytics alerts;
 and DNS Security **sinkholes/blocks** the test domains woven in (detect **and**
 block).
 
-- **Roles:** Kali = attacker / C2 (`AttackerC2`, default `170.187.158.212`);
+- **Roles:** Kali = attacker / C2 (`AttackerC2`, set via `-Attacker` / `-TargetServer` or the Start-Demo menu);
   this Windows host = victim (runs the scripts). All traffic is victim → attacker.
 - One of five cases — see [`../README.md`](../README.md) and
   [`../README-cases.md`](../README-cases.md).
@@ -61,10 +61,10 @@ Or standalone: **`case-1\Start-Demo.cmd`** → **[2] Preflight → [3] Dry run �
 | Stage | Alert | Rule id | Confirm |
 |-------|-------|---------|---------|
 | 1 | Phishing site access + malware URL | *(URL Filtering)* | victim → phishing/malware URL + attacker host |
-| 2 | Random-Looking Domain Names | `ce6ae037` | many random root domains from the victim |
-| 3 | DNS Tunneling | `61a5263c` | >10 KB under `tunnel.<DgaRootDomain>` |
-| 4 | Suspicious DNS traffic / Failed DNS | `2a77fad6` / `74c65024` | malformed / NXDOMAIN lookups |
-| 5 | Abnormal Communication to a Rare Domain | `c2da63d1` | recurring hits to the rare domain |
+| 2 | [Random-Looking Domain Names](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/random-looking-domain-names.md) | `ce6ae037` | many random root domains from the victim |
+| 3 | [DNS Tunneling](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/dns-tunneling.md) | `61a5263c` | >10 KB under `tunnel.<DgaRootDomain>` |
+| 4 | [Suspicious DNS traffic](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-dns-traffic.md) / [Failed DNS](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/failed-dns.md) | `2a77fad6` / `74c65024` | malformed / NXDOMAIN lookups |
+| 5 | [Abnormal Communication to a Rare Domain](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-communication-to-a-rare-domain.md) | `c2da63d1` | recurring hits to the rare domain |
 
 Firewall block proof: **Monitor ▸ Logs ▸ Threat** shows the `test-*.testpanw.com`
 DNS Security sinkholes. See [`docs/verification-checklist.md`](docs/verification-checklist.md).

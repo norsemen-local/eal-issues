@@ -77,10 +77,10 @@ Or standalone: **`case-6\Start-Demo.cmd`** → **[2] → [3] → [4]**.
 ## 3. Expected in Cortex XSIAM / XDR
 | Stage | Alert | Rule id |
 |-------|-------|---------|
-| 2 | Subdomain Fuzzing | `fdcaa14c` |
-| 3 | Recurring rare domain access to dynamic DNS domain | `00977673` |
-| 4 | Abnormal rare combination of TLS and HTTP User Agent | `7f213d7d` |
-| 5 | Recurring access to rare domain / Abnormal Recurring Communications | `8c2e83de`, `c2dbeac4` |
+| 2 | [Subdomain Fuzzing](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/subdomain-fuzzing.md) | `fdcaa14c` |
+| 3 | [Recurring rare domain access to dynamic DNS domain](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/recurring-rare-domain-access-to-dynamic-dns-domain.md) | `00977673` |
+| 4 | [Abnormal rare combination of TLS and HTTP User Agent](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-communication-with-a-rare-combination-of-tls-and-http-user-agent.md) | `7f213d7d` |
+| 5 | [Recurring access to rare domain](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/recurring-access-to-rare-domain.md) / [Abnormal Recurring Communications](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-recurring-communications-to-a-rare-domain.md) | `8c2e83de`, `c2dbeac4` |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

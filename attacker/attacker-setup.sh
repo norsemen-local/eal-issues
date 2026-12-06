@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 ###############################################################################
-# attacker-setup.sh   (run on the KALI attacker box, e.g. 170.187.158.212)
+# attacker-setup.sh   (run on the KALI attacker box, e.g. 203.0.113.10)
 # Stands up the attacker's infrastructure so the victim's lifecycle is real:
 #   - HTTP :80   phishing page (invoice.html) + payload (update.exe) + C2/exfil
 #                receiver (logs every beacon/upload)

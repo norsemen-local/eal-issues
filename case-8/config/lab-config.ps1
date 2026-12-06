@@ -20,7 +20,7 @@
 
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
-    AttackerC2       = "170.187.158.212"      # exfil FTP server + upload endpoint
+    AttackerC2       = "CHANGE-ME"            # exfil FTP server + upload endpoint - set via -Attacker or the Start-Demo menu
     FtpUser          = "leaver_x"             # deliberately unusual FTP user
     # REAL online-storage domain (categorises as online-storage/file-sharing) so the
     # exfil destination genuinely matches the 'rare storage/mail' category. By default

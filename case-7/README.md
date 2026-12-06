@@ -61,10 +61,10 @@ the firewall app-ID's it without decryption.
 ## 3. Expected in Cortex XSIAM / XDR
 | Stage | Alert | Rule id |
 |-------|-------|---------|
-| 2 | Rare MS-Update Server was detected | `3d068240` |
-| 3 | Rare MS-Update traffic over HTTP | `a3602352` |
-| 4 | Unique client computer model via MS-Update protocol | `59b720f1` |
-| 5 | Abnormal Communication to a Rare Domain | `c2da63d1` |
+| 2 | [Rare MS-Update Server was detected](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-ms-update-server-was-detected.md) | `3d068240` |
+| 3 | [Rare MS-Update traffic over HTTP](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/rare-ms-update-traffic-over-http.md) | `a3602352` |
+| 4 | [Unique client computer model via MS-Update protocol](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/unique-client-computer-model-was-detected-via-ms-update-protocol.md) | `59b720f1` |
+| 5 | [Abnormal Communication to a Rare Domain](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-communication-to-a-rare-domain.md) | `c2da63d1` |
 
 See [`docs/verification-checklist.md`](docs/verification-checklist.md).
 

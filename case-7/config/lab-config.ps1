@@ -19,7 +19,7 @@
 
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
-    AttackerC2       = "170.187.158.212"     # Kali = rogue update server + C2
+    AttackerC2       = "CHANGE-ME"           # Kali = rogue update server + C2 - set via -Attacker or the Start-Demo menu
 
     RareC2Domain     = "poisoned-update-c2.net"
 

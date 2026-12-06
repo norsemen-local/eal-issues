@@ -16,7 +16,7 @@ $Global:EalDemo = @{
 
     # ----- Victim web application (attacked through the firewall) ----------
     # Use http:// so the firewall can read the URI/headers without decryption.
-    TargetWebServer  = "http://192.0.2.80"          # <-- set to your lab web server
+    TargetWebServer  = "http://CHANGE-ME"           # <-- set via -TargetServer or the Start-Demo menu
     # A benign external server used for the rare-UA / covert-HTTP stages.
     ExternalServer   = "http://neverssl.com"
 

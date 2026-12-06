@@ -6,21 +6,27 @@
     key); after that every ssh/scp - including Invoke-AttackLifecycle.ps1 -
     authenticates with the key, no password, nothing stored in plaintext.
 
-    Usage:
-      .\Setup-AttackerAuth.ps1                       # default root@170.187.158.212
-      .\Setup-AttackerAuth.ps1 -Attacker 1.2.3.4 -User kali
-      .\Setup-AttackerAuth.ps1 -KeyFile C:\path\id_ed25519   # use an existing key
-      .\Setup-AttackerAuth.ps1 -NewKey               # force a fresh demo key
+    Usage (you MUST supply the attacker IP - nothing is hard-coded):
+      .\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10
+      .\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10 -User kali
+      .\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10 -KeyFile C:\path\id_ed25519
+      .\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10 -NewKey   # force a fresh demo key
 #>
 [CmdletBinding()]
 param(
-    [string]$Attacker = "170.187.158.212",
+    [string]$Attacker,
     [string]$User     = "root",
     [string]$KeyFile,
     [switch]$NewKey
 )
 $ErrorActionPreference = 'Stop'
 function Say($m,$c='Cyan'){ Write-Host $m -ForegroundColor $c }
+
+if (-not $Attacker) {
+    Say "[X] -Attacker is required (the Kali attacker IP). Example:" Red
+    Say "    .\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10" Yellow
+    exit 1
+}
 
 $sshDir = Join-Path $env:USERPROFILE '.ssh'
 New-Item -ItemType Directory -Force $sshDir | Out-Null

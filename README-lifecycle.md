@@ -10,7 +10,7 @@ parameters, and runs every case one at a time — unattended.
    ┌────────────────────┐        PAN NGFW (EAL + log fwд)        ┌──────────────────┐
    │  KALI  = ATTACKER   │◀──────────────┬──────────────────────▶│  WINDOWS = VICTIM │
    │  / C2 / phishing /   │   victim⇄attacker traffic (all cases) │  (runs the scripts)│
-   │  exfil  170.187.158.212                                      │                    │
+   │  exfil  (-Attacker IP)                                       │                    │
    └────────────────────┘                                         └─────────┬────────┘
                                                                             │ internal
                                                                    ┌────────▼────────┐
@@ -18,7 +18,7 @@ parameters, and runs every case one at a time — unattended.
                                                                    └─────────────────┘
 ```
 
-- **Kali (170.187.158.212)** = the attacker: hosts the phishing page + payload,
+- **Kali (the `-Attacker` IP you supply)** = the attacker: hosts the phishing page + payload,
   receives C2 beacons and exfil, and (case 2) actively exploits the victim.
 - **Windows** = the victim endpoint where the scripts run. Its malicious activity
   is *outbound* to the attacker / internal targets — exactly how a compromised
@@ -44,8 +44,8 @@ Every stage maps to an **enabled** EAL rule (rule IDs are in each case's
 So SSH/scp/provisioning never prompt for the Kali password again, install a key
 on the attacker (you enter the password one time; nothing is stored in plaintext):
 ```powershell
-.\Setup-AttackerAuth.ps1                 # root@170.187.158.212 by default
-.\Setup-AttackerAuth.ps1 -Attacker 1.2.3.4 -User kali
+.\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10            # root@ by default
+.\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10 -User kali
 ```
 This is the secure alternative to saving a password variable — the credential
 lives as an authorized key on the remote machine, not as plaintext on disk.
@@ -71,11 +71,15 @@ prompt. (Or run `attacker-setup.sh` on Kali by hand once — see
 cd D:\PANW\eal-demo
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 
-.\Invoke-AttackLifecycle.ps1 -DryRun                 # rehearse everything, no traffic
-.\Invoke-AttackLifecycle.ps1 -Live                   # run all 5 lifecycles, for real
-.\Invoke-AttackLifecycle.ps1 -Cases 1,4,5 -Live      # a subset
-.\Invoke-AttackLifecycle.ps1 -Provision -Live        # provision Kali, then run all
+.\Invoke-AttackLifecycle.ps1 -DryRun                             # rehearse everything, no traffic (no IP needed)
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Live        # run all lifecycles, for real
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Cases 1,4,5 -Live   # a subset
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10,203.0.113.11 -Live   # several IPs = more traffic
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Provision -Live     # provision Kali, then run all
 ```
+
+> A **live** run refuses to start until you pass a real `-Attacker` IP — it will
+> never fall back to a baked-in address. Dry-run needs no IP.
 
 It auto-detects the **victim IP** (as the attacker sees it) and the **AD domain /
 DC**, writes each case's `config/lab-config.local.ps1`, and runs the cases
@@ -83,7 +87,7 @@ sequentially. Override anything:
 
 | Switch | Purpose |
 |--------|---------|
-| `-Attacker <ip>` | Kali attacker/C2 (default `170.187.158.212`) |
+| `-Attacker <ip[,ip2,...]>` | Kali attacker/C2 — **required for a live run**, no default. Accepts a comma-separated list; the whole lifecycle runs once per IP (more traffic + multiple destinations). |
 | `-VictimIP <ip>` | victim IP the attacker targets in case 2 (else auto) |
 | `-Cases 1,4,5` | run a subset |
 | `-Live` / `-DryRun` | send traffic / rehearse (default is dry-run-safe) |

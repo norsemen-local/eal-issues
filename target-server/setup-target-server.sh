@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 ###############################################################################
 # setup-target-server.sh
-# Stands up benign "victim" services on your Linux box (e.g. 170.187.158.212)
+# Stands up benign "victim" services on your Linux box (e.g. 203.0.113.10)
 # so the EAL demo attacks reach REAL listeners and produce complete sessions:
 #   - HTTP  :80    request logger (accepts web-exploit / exfil / beacon traffic)
 #   - FTP   :21    anonymous login enabled (case 4/5 initial access)

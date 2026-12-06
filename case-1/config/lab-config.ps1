@@ -22,9 +22,9 @@ $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
 
     # Attacker / C2 host (the Kali box) - phishing + C2 + exfil destination.
-    AttackerC2       = "170.187.158.212"
+    AttackerC2       = "CHANGE-ME"           # set via -Attacker (Run-Scenarios/Invoke-AttackLifecycle) or the Start-Demo menu
     # (legacy) web target - unused now that initial access is client-side phishing.
-    TargetWebServer  = "http://192.0.2.80"
+    TargetWebServer  = "http://CHANGE-ME"
 
     # C2 / exfil analytics
     DgaRootDomain    = "demo-c2-lab.net"     # DGA parent (random subdomains under it)

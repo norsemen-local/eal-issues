@@ -68,11 +68,11 @@ source.
 
 | Stage | Alert | Rule id | Confirm |
 |-------|-------|---------|---------|
-| 1 | Possible path traversal via HTTP request | `60da6e16` | URI with `../` toward the web server |
-| 2 (IA) | Suspicious failed HTTP request - Spring4Shell | `1028c23d` | `class.module.classLoader` in the request |
-| 3 | Suspicious HTTP parameters detected | `3508f6b4` | web-shell-style query params |
-| 4 | Abnormal rare combination of HTTP User Agent and HTTP Server | `c13fd72e` | odd User-Agent to external host |
-| 5 | HTTP with suspicious characteristics | `7fbfd969` | odd method + encoded data |
+| 1 | [Possible path traversal via HTTP request](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/possible-path-traversal-via-http-request.md) | `60da6e16` | URI with `../` toward the web server |
+| 2 (IA) | [Suspicious failed HTTP request - Spring4Shell](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-failed-http-request-potential-spring4shell-exploit.md) | `1028c23d` | `class.module.classLoader` in the request |
+| 3 | [Suspicious HTTP parameters detected](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/suspicious-http-parameters-detected.md) | `3508f6b4` | web-shell-style query params |
+| 4 | [Abnormal rare combination of HTTP User Agent and HTTP Server](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/abnormal-network-communication-with-a-rare-combination-of-http-user-agent-and-http-server.md) | `c13fd72e` | odd User-Agent to external host |
+| 5 | [HTTP with suspicious characteristics](https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/http-with-suspicious-characteristics.md) | `7fbfd969` | odd method + encoded data |
 
 Firewall block proof: **Monitor ▸ Logs ▸ Threat** — Vuln-Protection resets on
 traversal / Spring4Shell / code-injection. See

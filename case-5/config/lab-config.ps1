@@ -13,13 +13,13 @@
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
 
-    AttackerC2       = "170.187.158.212"                 # Kali attacker / C2 (phishing IA + exfil)
-    FtpServer        = "170.187.158.212"                 # attacker FTP (exfil drop)
+    AttackerC2       = "CHANGE-ME"                       # Kali attacker / C2 - set via -Attacker or the Start-Demo menu
+    FtpServer        = "CHANGE-ME"                       # attacker FTP (exfil drop)
     # SSH servers for the multi-server / downgrade stages (comma-separated).
-    SshServers       = "10.0.0.31,10.0.0.32,10.0.0.33"
+    SshServers       = "CHANGE-ME:2201,CHANGE-ME:2202,CHANGE-ME:2203"
     SshPort          = 22
-    IcmpTarget       = "10.0.0.30"                       # ICMP covert-channel target
-    SmbShare         = "\\10.0.0.30\share"               # rare SMB transfer target (stage 6)
+    IcmpTarget       = "CHANGE-ME"                       # ICMP covert-channel target
+    SmbShare         = "\\CHANGE-ME\share"              # rare SMB transfer target (stage 6)
     ExfilMegabytes   = 20
 
     FtpBruteAttempts = 8
