@@ -1,0 +1,3 @@
+# Per-run, machine-generated case overrides (written by the orchestrators).
+# These must NOT be committed - they would pin the demo to one person's IPs.
+case-*/config/lab-config.local.ps1

@@ -17,7 +17,7 @@
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
 
-    AttackerC2       = "170.187.158.212"           # Kali attacker / C2 (phishing IA + C2)
+    AttackerC2       = "CHANGE-ME"                  # Kali attacker / C2 - set via -Attacker or the Start-Demo menu
     DomainController = "DC01.corp.local"
     LateralTarget    = "FS01.corp.local"          # DCOM / WinRM / SchedTask target
     # Hosts swept by the RPC-recon stages (comma-separated). More hosts = more

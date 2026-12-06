@@ -4,13 +4,30 @@ Two helpers drive the whole demo without editing any per-case config:
 
 - **`Run-Scenarios.ps1`** (Windows) — auto-fills every case's parameters and runs
   the scenarios. Internet-facing stages (web / FTP / SSH / ICMP / SMB / exfil) are
-  pointed at your **Linux target server**; internal AD stages (LDAP / RPC /
-  Kerberos) are auto-detected from this machine's domain.
+  pointed at your **target server(s)**; the C2/exfil "attacker" destination is set
+  separately with `-Attacker`; internal AD stages (LDAP / RPC / Kerberos) are
+  auto-detected from this machine's domain.
 - **`target-server/setup-target-server.sh`** (Linux) — stands up benign "victim"
   services on the target so the attacks hit **real listeners** and produce
   complete sessions (much stronger EAL signals than traffic to a dead IP).
 
-Default target server: **`170.187.158.212`** (override with `-TargetServer`).
+> **No IP is hard-coded.** You supply the IP(s) on the command line. A **live** run
+> refuses to start until real IP(s) are given; a **dry-run** needs none.
+
+---
+
+## The two roles (important)
+
+| Switch | Role | Used for |
+|--------|------|----------|
+| `-TargetServer <ip[,ip2,…]>` | **Destination / victim services** | web / FTP / SSH / ICMP / SMB stages |
+| `-Attacker <ip[,ip2,…]>` | **Attacker / C2** the victim beacons to | phishing, C2, exfil (`AttackerC2`) |
+
+- **Omit `-Attacker`** and it defaults to the `-TargetServer` value(s) — i.e. one
+  box plays both roles (the common single-box demo).
+- **Both accept a comma-separated LIST.** When you pass a list, each selected case
+  runs **once per IP**, so you get more traffic and hit several destinations
+  (which is what the "to multiple hosts" detectors need).
 
 ---
 
@@ -28,17 +45,16 @@ starts:
 |---------|---------|---------|
 | HTTP request logger | 80 | case 1 IA, case 2 (all), case 3 IA (web exploit / exfil / beacon) |
 | Anonymous FTP | 21 | case 4 IA, case 5 stages 1–2 |
-| SSH (same host key on 3 ports via socat → :22) | 2201–2203 | case 5 stages 3–4 (uncommon SSH / same key / downgrade) |
-| SMB guest share `//<ip>/share` | 445 | case 5 stage 6 (rare SMB transfer) |
+| SSH (same host key on 3 ports via socat → :22) | 2201–2203 | case 5 stages 3–4 |
+| SMB guest share `//<ip>/share` | 445 | case 5 stage 6 |
 | ICMP | — | case 5 stage 5 (no service needed) |
 
 > The server's **cloud firewall / security group must allow inbound** 21, 80,
-> 445, 2201–2203. The script opens the host `ufw` if present, but a Linode/AWS
-> security group is separate.
+> 445, 2201–2203.
 
-Or let the orchestrator push + run it for you (needs your SSH auth to the box):
+Or let the orchestrator push + run it for you (needs SSH auth to the box):
 ```powershell
-.\Run-Scenarios.ps1 -SetupServer -Live
+.\Run-Scenarios.ps1 -TargetServer 203.0.113.10 -SetupServer -Live
 ```
 
 ---
@@ -49,26 +65,29 @@ Or let the orchestrator push + run it for you (needs your SSH auth to the box):
 cd D:\PANW\eal-demo
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 
-.\Run-Scenarios.ps1 -DryRun                 # rehearse everything, send NO traffic
-.\Run-Scenarios.ps1 -Cases 1,2,5 -Live      # internet-only cases, for real
-.\Run-Scenarios.ps1 -Live -PauseBetween     # all 5, pause between stages
-.\Run-Scenarios.ps1 -SetupServer -Live      # provision the server then run all
+.\Run-Scenarios.ps1 -DryRun                                   # rehearse everything, send NO traffic (no IP needed)
+.\Run-Scenarios.ps1 -TargetServer 203.0.113.10 -Live          # one box = target AND attacker
+.\Run-Scenarios.ps1 -TargetServer 203.0.113.10 -Attacker 198.51.100.5 -Live   # separate boxes
+.\Run-Scenarios.ps1 -TargetServer 203.0.113.10,203.0.113.11,203.0.113.12 -Live  # MORE traffic, multiple hosts
+.\Run-Scenarios.ps1 -TargetServer 203.0.113.10 -SetupServer -Live   # provision the server then run all
 ```
 
 Useful switches:
 
 | Switch | Effect |
 |--------|--------|
-| `-TargetServer <ip>` | target server for internet-facing stages (default `170.187.158.212`) |
-| `-Cases 1,2,5` | run a subset |
+| `-TargetServer <ip[,…]>` | target server(s) for internet-facing stages — **required for live**, accepts a list |
+| `-Attacker <ip[,…]>` | attacker / C2 destination(s); defaults to `-TargetServer` if omitted, accepts a list |
+| `-Cases 1,2,5` | run a subset (default `1,2,3,4,5`; cases 6–10 also supported) |
 | `-Live` | actually send traffic (default is dry-run-safe) |
 | `-DryRun` | force dry-run |
 | `-PauseBetween` | pause between stages |
-| `-SetupServer` | scp + run the Linux setup script first |
-| `-DomainController`, `-Domain`, `-LateralTarget`, `-SweepHosts` | override the AD auto-detect (cases 3/4) |
+| `-SetupServer` | scp + run the Linux setup script first (per target IP) |
+| `-DomainController`,`-Domain`,`-LateralTarget`,`-SweepHosts` | override the AD auto-detect (cases 3/4/9/10) |
 
 The orchestrator writes each case's `config/lab-config.local.ps1` automatically,
-so you never hand-edit config. Re-running overwrites it.
+so you never hand-edit config. Re-running overwrites it. (These `.local.ps1` files
+are git-ignored — they hold per-run IPs and are never committed.)
 
 ---
 
@@ -82,24 +101,24 @@ so you never hand-edit config. Re-running overwrites it.
 - SMB transfer — case 5
 
 **It cannot stand in for internal AD infrastructure.** These stages still need a
-real lab **DC / member servers**, because they target domain services, not an
-internet host:
+real lab **DC / member servers**:
 - Case 3 stages 2–6 (RPC sweep, sensitive RPC, DCOM, WinRM, SVCCTL/SchedTask)
 - Case 4 stages 2–6 (LDAP, WPAD, EFSRPC, DCSync, Bronze Bit)
 
-For those, pass `-DomainController` / `-LateralTarget` / `-SweepHosts` (or let
-auto-detect fill them from a domain-joined attacker host).
+Pass `-DomainController` / `-LateralTarget` / `-SweepHosts` (or let auto-detect
+fill them from a domain-joined host).
 
-**A single server can't satisfy "to multiple hosts" detectors** (Abnormal RPC to
-multiple hosts, Abnormal ICMP echo to multiple hosts) — those need several
-distinct destination IPs. The scripts warn when everything collapses to one IP.
+**"To multiple hosts" detectors** (Abnormal RPC to multiple hosts, Abnormal ICMP
+to multiple hosts) need **several distinct destination IPs** — give `-TargetServer`
+/ `-Attacker` a comma-separated list.
 
 ---
 
 ## 4. The one hard requirement
 
-The attacker host's traffic to the target server (and to the DC) **must traverse
-your Palo Alto NGFW**, with **EAL enabled** and **log forwarding to Cortex
-XSIAM/XDR**. If the Windows host reaches `170.187.158.212` over an egress path
-that bypasses the firewall, the firewall never sees it and no EAL alert fires —
-verify egress routing first.
+The traffic to the target / attacker IP(s) (and to the DC) **must traverse your
+Palo Alto NGFW**, with **EAL enabled** and **log forwarding to Cortex XSIAM/XDR**.
+If the Windows host reaches the IP over an egress path that bypasses the firewall,
+the firewall never sees it and no EAL alert fires — verify egress routing first.
+
+See **`RUNNING.md`** for a start-to-finish walkthrough and what to expect in Cortex.

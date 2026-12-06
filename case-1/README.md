@@ -7,7 +7,7 @@ Alto NGFW logs it as **EAL logs**; Cortex XSIAM/XDR raises the analytics alerts;
 and DNS Security **sinkholes/blocks** the test domains woven in (detect **and**
 block).
 
-- **Roles:** Kali = attacker / C2 (`AttackerC2`, default `170.187.158.212`);
+- **Roles:** Kali = attacker / C2 (`AttackerC2`, set via `-Attacker` / `-TargetServer` or the Start-Demo menu);
   this Windows host = victim (runs the scripts). All traffic is victim → attacker.
 - One of five cases — see [`../README.md`](../README.md) and
   [`../README-cases.md`](../README-cases.md).

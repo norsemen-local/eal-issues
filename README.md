@@ -226,18 +226,33 @@ lab) · 🟠 opt-in (simulated by default; real only with `-EnableRealExploits` 
 
 ## Quick start
 
+> **New here?** Read [RUNNING.md](RUNNING.md) — a plain-English, start-to-finish
+> guide (what the IPs mean, how to run, what to expect in Cortex) with a
+> copy-paste cheat sheet.
+
+### First — get the latest code
+```powershell
+git pull                 # if you cloned with git
+# or download a fresh ZIP: https://github.com/norsemen-local/eal-issues -> Code -> Download ZIP
+```
+
+> **You supply the IPs.** Nothing is hard-coded. A **live** run refuses to start
+> until you give a real IP; a **dry-run** needs none. Both `-Attacker` and
+> `-TargetServer` accept a comma-separated **list** (each case then runs once per
+> IP → more traffic + multiple destinations).
+
 ### 0) Passwordless SSH to the attacker — once
 So you never retype the Kali password: install an SSH key on the attacker (enter
 the password **one** time; nothing is stored in plaintext). Every `ssh`/`scp` and
 the orchestrator are passwordless afterwards.
 ```powershell
-.\Setup-AttackerAuth.ps1                 # root@ by default
+.\Setup-AttackerAuth.ps1 -Attacker 203.0.113.10      # root@ by default
 ```
 
 ### 1) Provision the attacker (Kali) — once
 ```powershell
-.\Invoke-AttackLifecycle.ps1 -Provision -DryRun     # show the plan
-.\Invoke-AttackLifecycle.ps1 -Provision -Live       # provision + run all
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Provision -DryRun   # show the plan
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Provision -Live     # provision + run all
 ```
 Or run it on Kali by hand: `bash attacker/attacker-setup.sh` (see
 [README-scenarios.md](README-scenarios.md)).
@@ -246,13 +261,17 @@ Or run it on Kali by hand: `bash attacker/attacker-setup.sh` (see
 ```powershell
 cd D:\PANW\eal-demo
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-.\Invoke-AttackLifecycle.ps1 -DryRun                # rehearse everything, no traffic
-.\Invoke-AttackLifecycle.ps1 -Live                  # run all 5, for real
-.\Invoke-AttackLifecycle.ps1 -Cases 1,4,5 -Live     # a subset
+.\Invoke-AttackLifecycle.ps1 -DryRun                                      # rehearse everything, no traffic (no IP needed)
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Live                 # run all, for real
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10 -Cases 1,4,5 -Live    # a subset
+.\Invoke-AttackLifecycle.ps1 -Attacker 203.0.113.10,203.0.113.11 -Live    # several IPs = more traffic
 ```
 It auto-detects the victim IP and the AD domain/DC, writes each case's config,
 and runs the cases sequentially. Pass `-DomainController DC01.corp.local` etc. to
 override. **Default is dry-run-safe** — `-Live` actually sends traffic.
+
+> Prefer "point everything at one server"? Use `Run-Scenarios.ps1 -TargetServer
+> <ip> -Live` instead (see [README-scenarios.md](README-scenarios.md)).
 
 A single case can also be run on its own: `case-N\Start-Demo.cmd` → menu.
 
@@ -263,6 +282,7 @@ A single case can also be run on its own: `case-N\Start-Demo.cmd` → menu.
 ```
 eal-demo/
 ├── README.md                     <- this file
+├── RUNNING.md                    <- plain-English how-to-run + what-to-expect guide
 ├── README-lifecycle.md           <- the lifecycle model + orchestrator (start here)
 ├── README-scenarios.md           <- simpler "point everything at one server" runner
 ├── README-cases.md               <- the five cases + full stage→rule matrix

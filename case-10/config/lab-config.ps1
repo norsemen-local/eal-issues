@@ -18,7 +18,7 @@
 
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
-    AttackerC2       = "170.187.158.212"     # Kali attacker / C2 (phishing + SSH tunnel endpoint)
+    AttackerC2       = "CHANGE-ME"           # Kali attacker / C2 (phishing + SSH tunnel endpoint) - set via -Attacker or the Start-Demo menu
     SshPort          = 2201                    # non-standard SSH port on the attacker
     LateralTarget    = "10.0.0.20"            # remote host for the scheduled-task persistence
     # REAL, well-known advertising/tracking domains (categorised as web-advertisements

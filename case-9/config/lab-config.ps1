@@ -26,7 +26,7 @@
 
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
-    AttackerC2       = "170.187.158.212"     # Kali attacker / C2 (phishing IA)
+    AttackerC2       = "CHANGE-ME"           # Kali attacker / C2 - set via -Attacker or the Start-Demo menu
 
     Domain           = "corp.local"
     DomainController = "DC01.corp.local"

@@ -19,7 +19,7 @@
 
 $Global:EalDemo = @{
     AttackerHostname = $env:COMPUTERNAME
-    AttackerC2       = "170.187.158.212"     # Kali attacker / C2
+    AttackerC2       = "CHANGE-ME"           # Kali attacker / C2 - set via -Attacker or the Start-Demo menu
 
     C2RootDomain     = "ghost-c2-demo.net"   # root the implant fuzzes subdomains of
     FuzzCount        = 60
